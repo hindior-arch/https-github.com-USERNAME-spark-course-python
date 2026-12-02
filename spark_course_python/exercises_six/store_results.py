@@ -59,6 +59,7 @@ parsed_df = streaming_df\
 
 query = (
     parsed_df
+    .trigger(processingTime='1 minute')
     .writeStream
     .format("parquet")
     .option("path", "spark_course_python/data/target/google_reviews_calc/")
