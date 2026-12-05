@@ -1,4 +1,7 @@
 from pyspark.sql import Row
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+from pyspark.sql import types as T
 
 #Define an array of car model data as Row objects.
 data_car_models = [
@@ -23,3 +26,18 @@ data_car_colors = [
     ]
 
 #print(data_car_models)
+
+
+json_schema_data_enriched = T.StructType([
+    T.StructField("event_id", T.IntegerType(), True),
+    T.StructField("event_time", T.TimestampType(), True),
+    T.StructField("car_id", T.StringType(), True),
+    T.StructField("speed", T.IntegerType(), True),
+    T.StructField("rpm", T.IntegerType(), True),
+    T.StructField("gear", T.IntegerType(), True)
+    # T.StructField("driver_id", T.StringType(), True)
+    # T.StructField("brand_name", T.StringType(), True),
+    # T.StructField("color_name", T.StringType(), True),
+    # T.StructField("expected_gear", T.IntegerType(), True)  #Round the expected gear to the nearest integer
+    ])
+
