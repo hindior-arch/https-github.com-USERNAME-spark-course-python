@@ -30,7 +30,7 @@ data_car_colors = [
 
 json_schema_data_enriched = T.StructType([
     T.StructField("event_id", T.IntegerType(), True),
-    T.StructField("event_time", T.TimestampType(), True),
+    T.StructField("event_time", T.StringType(), True),
     T.StructField("car_id", T.StringType(), True),
     T.StructField("speed", T.IntegerType(), True),
     T.StructField("rpm", T.IntegerType(), True),

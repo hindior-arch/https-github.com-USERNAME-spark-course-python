@@ -55,4 +55,5 @@ try:
 finally:    
     producer.flush()
     producer.close()
+    
     spark.stop()
