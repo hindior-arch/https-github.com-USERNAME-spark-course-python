@@ -1,8 +1,7 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
-from kafka import KafkaProducer
-import json, data_dimensions_creation
+import data_dimensions_creation
 
 topic_in = 'sensors-sample'
 topic_out = 'samples-enriched'
@@ -53,7 +52,7 @@ df_cars.cache()
 # df_cars.show(10)
 
 df_enriched = parsed_df\
-    .withColumn("expected_gear", F.round(F.col("speed")/static_speed, 2))\
+    .withColumn("expected_gear", F.round(F.col("speed")/static_speed, 0).cast("int"))\
     .select(
         F.col("event_id"),
         F.col("event_time"),
@@ -63,7 +62,7 @@ df_enriched = parsed_df\
         F.col("gear"),
         F.col("expected_gear")
     )\
-    .join(df_cars, on=["car_id"], how="left")\
+    .join(df_cars, on=["car_id"], how="left")
 
 df_enriched = df_enriched\
     .select(
@@ -93,8 +92,8 @@ query = (df_json
     .format("kafka")
     .option("kafka.bootstrap.servers", "course-kafka:9092")
     .option("topic", topic_out)\
-    .option("checkpointLocation", "/tmp/checkpoint/mid_project/data_cars_enrichment")
-    .outputMode("update") 
+    .option("checkpointLocation", "/tmp/checkpoint/mid_project/cars_data_enrichment")
+    .outputMode("append") \
     .start()    
 )
 

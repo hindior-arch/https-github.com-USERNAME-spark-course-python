@@ -3,7 +3,8 @@ from pyspark.sql import functions as F
 import data_dimensions_creation
 import random
 
-spark = SparkSession.builder.master("local").appName('model_Creation').getOrCreate()
+spark = SparkSession.builder.master("local").appName('project_model_Creation').getOrCreate()
+
 car_rows= []
 num_cars=20
 car_id_list = []
