@@ -1,11 +1,12 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
+from pyspark.sql.functions import broadcast
 import data_dimensions_creation
 
 topic_in = 'sensors-sample'
 topic_out = 'samples-enriched'
-static_speed=30
+VAR_SPEED=30
 
 #Client
 spark = SparkSession \
@@ -47,12 +48,12 @@ df_cars = df_cars \
     .join(df_car_models, on=["model_id"], how="left")\
     .join(df_car_colors, on=["color_id"], how="left")
 
-df_cars.cache()
+# df_cars.cache()
 
 # df_cars.show(10)
 
 df_enriched = parsed_df\
-    .withColumn("expected_gear", F.round(F.col("speed")/static_speed, 0).cast("int"))\
+    .withColumn("expected_gear", F.round(F.col("speed")/VAR_SPEED, 0).cast("int"))\
     .select(
         F.col("event_id"),
         F.col("event_time"),
@@ -62,7 +63,7 @@ df_enriched = parsed_df\
         F.col("gear"),
         F.col("expected_gear")
     )\
-    .join(df_cars, on=["car_id"], how="left")
+    .join(broadcast(df_cars), on=["car_id"], how="left")
 
 df_enriched = df_enriched\
     .select(
@@ -99,7 +100,6 @@ query = (df_json
 
 
 query.awaitTermination()
-
-df_cars.unpersist()
+# df_cars.unpersist()
 
 spark.stop()

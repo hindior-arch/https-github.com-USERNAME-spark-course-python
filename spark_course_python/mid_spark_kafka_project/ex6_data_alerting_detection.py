@@ -32,7 +32,7 @@ parsed_df = streaming_df\
         .select(F.col('parsed_json.*'))
 
 
-parsed_df.printSchema()
+# parsed_df.printSchema()
 
 
 

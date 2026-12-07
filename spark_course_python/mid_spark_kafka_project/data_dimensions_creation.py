@@ -55,3 +55,17 @@ json_schema_data_alerts = T.StructType([
         T.StructField("expected_gear", T.IntegerType(), True)  #Round the expected gear to the nearest integer
         ])
 
+
+json_schema_data_alerts_counting = T.StructType([
+        # T.StructField("event_id_alert", T.IntegerType(), True),        
+        T.StructField("speed", T.IntegerType(), True),
+        T.StructField("rpm", T.IntegerType(), True),
+        T.StructField("gear", T.IntegerType(), True),
+        T.StructField("color_name", T.StringType(), True),     
+        T.StructField("event_time", T.StringType(), True)
+        # T.StructField("car_id", T.StringType(), True),
+        # T.StructField("driver_id", T.StringType(), True),
+        # T.StructField("brand_name", T.StringType(), True),
+        # T.StructField("expected_gear", T.IntegerType(), True)  #Round the expected gear to the nearest integer
+        ])
+
