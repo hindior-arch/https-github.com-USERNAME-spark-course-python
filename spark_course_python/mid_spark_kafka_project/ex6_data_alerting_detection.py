@@ -13,7 +13,7 @@ RPM_LIMIT = 6000
 spark = SparkSession \
     .builder \
     .master("local[*]") \
-    .config('spark.jars.packages', 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.1.2') \
+    .config('spark.jars.packages', 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.4.0') \
     .appName('project_data_alerting') \
     .getOrCreate()
 
@@ -77,7 +77,6 @@ query = df_json.writeStream \
     .option('checkpointLocation', "/tmp/checkpoint/mid_project/cars_data_alerts") \
     .outputMode('append') \
     .start()    
-
 
 
 query.awaitTermination()

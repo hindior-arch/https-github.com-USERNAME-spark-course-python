@@ -1,10 +1,10 @@
-from pyspark.sql import SparkSession
-from kafka import KafkaProducer
-
-import data_dimensions_creation
+import json
 import random
-from datetime import datetime, time
-import json ,time
+import time
+from datetime import datetime
+
+from kafka import KafkaProducer
+from pyspark.sql import SparkSession
 
 topic = 'sensors-sample'
 brokers = 'course-kafka:9092'

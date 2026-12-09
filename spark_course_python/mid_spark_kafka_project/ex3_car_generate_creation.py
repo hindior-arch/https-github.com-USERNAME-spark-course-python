@@ -24,12 +24,8 @@ while len(car_id_list) < num_cars:
 
 
 
-
-
 for i in range(num_cars):
     car_id = car_id_list[i]
-    car_ids = random.sample(range(10_000_000), num_cars)
-    car_ids = [str(i).zfill(7) for i in car_ids]
     driver_id = random.randint(0, 999999999)
     driver_id = str(driver_id).zfill(9)
     model_id =  random.randint(1, len(data_dimensions_creation.data_car_models))

@@ -12,7 +12,7 @@ VAR_INTERVAL_TIME = int((time.time() - 15 * 60) * 1000)
 spark = SparkSession \
     .builder \
     .master("local[*]") \
-    .config('spark.jars.packages', 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.1.2') \
+    .config('spark.jars.packages', 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.4.0') \
     .appName('project_data_counting') \
     .getOrCreate()
     
@@ -31,42 +31,40 @@ parsed_df= streaming_df\
         .select(F.col('parsed_json.*'))
 
 
+# convert_df = parsed_df \
+#     .select(
+#             F.to_timestamp('event_time', "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").alias('event_time'),
+#             F.col('color_name'),
+#             F.col('speed'),
+#             F.col('gear'),
+#             F.col('rpm')
+#             )
 
-convert_df = parsed_df \
-    .select(
-            F.to_timestamp('event_time', "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").alias('event_time'),
-            F.col('color_name'),
-            F.col('speed'),
-            F.col('gear'),
-            F.col('rpm')
-            )
 
 
-aggregated_df = convert_df\
-    .withWatermark('event_time', '15 minutes')\
-    .groupBy(F.window('event_time', '15 minutes', '1 minute'))\
-    .agg(
+def alert_counter(batch_df, batch_id):
+    result = batch_df.agg(
         F.count(F.lit(1)).alias('num_of_rows'),
-        F.sum(F.when(F.col('color_name') == 'black', 1).otherwise(0)).alias('num_of_black'),
-        F.sum(F.when(F.col('color_name') == 'white', 1).otherwise(0)).alias('num_of_white'),
-        F.sum(F.when(F.col('color_name') == 'silver', 1).otherwise(0)).alias('num_of_silver'),
+        F.sum(F.when(F.col('color_name') == 'Black', 1).otherwise(0)).alias('num_of_black'),
+        F.sum(F.when(F.col('color_name') == 'White', 1).otherwise(0)).alias('num_of_white'),
+        F.sum(F.when(F.col('color_name') == 'Silver', 1).otherwise(0)).alias('num_of_silver'),
         F.max('speed').alias('maximum_speed'),
         F.max('gear').alias('maximum_gear'),
-        F.max('rpm').alias('maximum_rpm'),
-        )
+        F.max('rpm').alias('maximum_rpm'))
+     
+    result.show(truncate=False)
+    result.write.mode('append').parquet('spark_course_python/data/dims/console')
 
 
 #Write the final DataFrame to a Parquet file .
-query = (aggregated_df
+query = (parsed_df
     .writeStream
-    .outputMode('append')
-    .format('parquet')
-    .option('path', 'spark_course_python/data/dims/console')
+    .foreachBatch(alert_counter)
+    .trigger(processingTime ='15 minutes')
     .option('checkpointLocation', '/tmp/checkpoint/mid_project/alerts_counting_parquet')
     .start())
 
 query.awaitTermination()
-
 
 
 spark.stop()

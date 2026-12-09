@@ -1,0 +1,48 @@
+:: loading settings :: url = jar:file:/usr/local/lib/python3.10/dist-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/developer/.ivy2/cache
+The jars for the packages stored in: /home/developer/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-3ab5a9ca-8a83-450b-b266-5d99bd653a9b;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.1.2 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.1.2 in central
+	found org.apache.kafka#kafka-clients;2.6.0 in central
+	found com.github.luben#zstd-jni;1.4.8-1 in central
+	found org.lz4#lz4-java;1.7.1 in central
+	found org.xerial.snappy#snappy-java;1.1.8.2 in central
+	found org.slf4j#slf4j-api;1.7.30 in central
+	found org.spark-project.spark#unused;1.0.0 in central
+	found org.apache.commons#commons-pool2;2.6.2 in central
+:: resolution report :: resolve 291ms :: artifacts dl 10ms
+	:: modules in use:
+	com.github.luben#zstd-jni;1.4.8-1 from central in [default]
+	org.apache.commons#commons-pool2;2.6.2 from central in [default]
+	org.apache.kafka#kafka-clients;2.6.0 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.1.2 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.1.2 from central in [default]
+	org.lz4#lz4-java;1.7.1 from central in [default]
+	org.slf4j#slf4j-api;1.7.30 from central in [default]
+	org.spark-project.spark#unused;1.0.0 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.8.2 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   9   |   0   |   0   |   0   ||   9   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-3ab5a9ca-8a83-450b-b266-5d99bd653a9b
+	confs: [default]
+	0 artifacts copied, 9 already retrieved (0kB/6ms)
+26/12/09 22:21:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/09 22:21:54 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/09 22:21:54 WARN Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+26/12/09 22:21:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/09 22:21:59 WARN AdminClientConfig: The configuration 'key.deserializer' was supplied but isn't a known config.
+26/12/09 22:21:59 WARN AdminClientConfig: The configuration 'value.deserializer' was supplied but isn't a known config.
+26/12/09 22:21:59 WARN AdminClientConfig: The configuration 'enable.auto.commit' was supplied but isn't a known config.
+26/12/09 22:21:59 WARN AdminClientConfig: The configuration 'max.poll.records' was supplied but isn't a known config.
+26/12/09 22:21:59 WARN AdminClientConfig: The configuration 'auto.offset.reset' was supplied but isn't a known config.
+[Stage 6:>                                                          (0 + 1) / 1]                                                                                [Stage 34:>                                                         (0 + 1) / 1]                                                                                [Stage 42:>                                                         (0 + 1) / 1]                                                                                [Stage 46:>                                                         (0 + 1) / 1]                                                                                [Stage 50:>                                                         (0 + 1) / 1]                                                                                [Stage 126:>                                                        (0 + 1) / 1]                                                                                [Stage 138:>                                                        (0 + 1) / 1]                                                                                [Stage 142:>                                                        (0 + 1) / 1]                                                                                [Stage 158:>                                                        (0 + 1) / 1]                                                                                [Stage 162:>                                                        (0 + 1) / 1]                                                                                [Stage 166:>                                                        (0 + 1) / 1]                                                                                [Stage 194:>                                                        (0 + 1) / 1]                                                                                [Stage 202:>                                                        (0 + 1) / 1]                                                                                [Stage 206:>                                                        (0 + 1) / 1]                                                                                [Stage 214:>                                                        (0 + 1) / 1]                                                                                [Stage 278:>                                                        (0 + 1) / 1]                                                                                [Stage 286:>                                                        (0 + 1) / 1]                                                                                [Stage 318:>                                                        (0 + 1) / 1]                                                                                [Stage 330:>                                                        (0 + 1) / 1]                                                                                [Stage 350:>                                                        (0 + 1) / 1]                                                                                [Stage 354:>                                                        (0 + 1) / 1]                                                                                [Stage 366:>                                                        (0 + 1) / 1]                                                                                [Stage 390:>                                                        (0 + 1) / 1]                                                                                [Stage 397:>                                                        (0 + 1) / 1]                                                                                [Stage 406:>                                                        (0 + 1) / 1]                                                                                [Stage 411:>                (0 + 0) / 1][Stage 412:>                (0 + 0) / 1][Stage 411:>                (0 + 1) / 1][Stage 412:>                (0 + 1) / 1]                                                                                [Stage 416:>                                                        (0 + 1) / 1]                                                                                [Stage 425:>                                                        (0 + 1) / 1]                                                                                26/12/09 22:24:51 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 159, writer: org.apache.spark.sql.kafka010.KafkaStreamingWrite@20a1dd0] is aborting.
+26/12/09 22:24:51 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 159, writer: org.apache.spark.sql.kafka010.KafkaStreamingWrite@20a1dd0] aborted.
